@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Joel❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3e0);
+      min-height:100vh;
+      overflow-x:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      position:relative;
+      color:white;
+    }
+
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .container{
+      width:100%;
+      max-width:430px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:28px;
+      padding:28px 22px;
+      text-align:center;
+      z-index:2;
+      position:relative;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation:fadeIn 1s ease;
+    }
+
+    .cake{
+      font-size:70px;
+      margin-bottom:10px;
+      animation:bounce 2s infinite;
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin-bottom:15px;
+    }
+
+    .message{
+      line-height:1.7;
+      font-size:1rem;
+      margin-bottom:25px;
+    }
+
+    .btn-group{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    button{
+      border:none;
+      padding:14px;
+      border-radius:50px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .celebrate-btn{
+      background:white;
+      color:#ff4f81;
+    }
+
+    .gift-btn{
+      background:#ff4f81;
+      color:white;
+    }
+
+    .gallery{
+      display:none;
+      margin-top:30px;
+      animation:fadeIn 1s ease;
+    }
+
+    .gallery h2{
+      margin-bottom:15px;
+      font-size:1.5rem;
+    }
+
+    .photos{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .photos img{
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:18px;
+      border:2px solid rgba(255,255,255,0.4);
+    }
+
+    .love-note{
+      margin-top:18px;
+      line-height:1.7;
+      font-size:0.95rem;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:480px){
+
+      h1{
+        font-size:1.9rem;
+      }
+
+      .cake{
+        font-size:60px;
+      }
+
+      .photos img{
+        height:130px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- CONFETTI -->
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday Joel ❤️</h1>
+
+    <p class="message">
+      I wish you endless happiness, success, love, and laughter.
+      May all your dreams come true and may this year bring you
+      everything your heart desires. You deserve the best today
+      and always.i love you and i promise to express more on the go.
+      Be happy and true to yourself❤️✨.sending you virtual hugs🫂😗.
+                                           -with love Ananya<3
+    </p>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+
+      <button class="celebrate-btn" onclick="startConfetti()">
+        Celebrate 🎉
+      </button>
+
+      <button class="gift-btn" onclick="showGift()">
+        A glimpse to some moments together✨
+      </button>
+
+    </div>
+
+
+
+    <!-- GALLERY -->
+    <div class="gallery" id="gallery">
+
+      <h2>Our Memories ❤️</h2>
+
+      <div class="photos">
+
+        <!-- REPLACE THESE WITH YOUR PHOTOS -->
+        <img src="https://drive.google.com/thumbnail?id=118ajLkoDHO3k_1W1KZQ-E3xAnO312zxq&sz=w1000">
+        <img src="https://drive.google.com/thumbnail?id=1YHQPTyGXI8uXfLGLTKghVN-VgPlX-k1I&sz=w1000">
+        <img src="https://drive.google.com/thumbnail?id=1UIlR2aZIj4KtPvV0y16JW1vuo0hTO99d&sz=w1000">
+        <img src="https://drive.google.com/thumbnail?id=1jti0-SgkjZutmKtKkx8iEPPNUpDNZer_&sz=w1000">
+
+      </div>
+
+      <p class="love-note">
+        Thank you for being my happiness and comfort🫂❤️
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- MUSIC -->
+  <!-- REPLACE music.mp3 WITH YOUR MUSIC FILE -->
+  <audio id="birthdaySong" loop>
+    <source src="https://files.catbox.moe/oevc3j.mp3" type="audio/mp3">
+  </audio>
+
+
+
+  <script>
+
+    /* CONFETTI */
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+
+    const colors = [
+      "#ff4f81",
+      "#ffd166",
+      "#06d6a0",
+      "#118ab2",
+      "#ffffff",
+      "#ff85a1"
+    ];
+
+    function createConfetti(){
+
+      confetti = [];
+
+      for(let i=0;i<250;i++){
+
+        confetti.push({
+          x:Math.random()*canvas.width,
+          y:Math.random()*canvas.height-canvas.height,
+          size:Math.random()*8+4,
+          speed:Math.random()*3+2,
+          color:colors[Math.floor(Math.random()*colors.length)]
+        });
+
+      }
+
+    }
+
+    function drawConfetti(){
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      confetti.forEach((piece)=>{
+
+        ctx.beginPath();
+        ctx.fillStyle = piece.color;
+        ctx.fillRect(piece.x,piece.y,piece.size,piece.size);
+
+        piece.y += piece.speed;
+        piece.x += Math.sin(piece.y * 0.01);
+
+        if(piece.y > canvas.height){
+          piece.y = -20;
+          piece.x = Math.random()*canvas.width;
+        }
+
+      });
+
+      requestAnimationFrame(drawConfetti);
+
+    }
+
+    function startConfetti(){
+      createConfetti();
+    }
+
+
+
+    /* SURPRISE GIFT */
+
+   function showGift(){
+
+  document.getElementById("gallery").style.display = "block";
+
+  startConfetti();
+
+  const song = document.getElementById("birthdaySong");
+
+  song.volume = 1;
+
+  song.play().catch((error)=>{
+    console.log("Autoplay blocked:", error);
+  });
+
+  window.scrollTo({
+    top:document.body.scrollHeight,
+    behavior:"smooth"
+  });
+
+}
+
+    createConfetti();
+    drawConfetti();
+
+    window.addEventListener("resize",()=>{
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+    });
+
+  </script>
+
+</body>
+</html>
